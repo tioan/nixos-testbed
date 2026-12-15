@@ -28,6 +28,8 @@
 #                                 # pocket-id keycloak nginx traefik
 #                                 # postgresql mariadb mailpit
 #     extraNodes ? { };           # more machines, merged into `nodes`
+#     testModule ? { };           # a module of the test itself, merged in
+#                                 # (e.g. node.specialArgs, defaults)
 #     nixpkgsRev ? ...;           # for report.md
 #   }
 #
@@ -119,6 +121,7 @@ let
       engines,
       overrides,
       extraNodes,
+      testModule,
       nixpkgsRev,
       combination,
     }:
@@ -141,6 +144,7 @@ let
         };
     in
     pkgs.testers.runNixOSTest {
+      imports = [ testModule ];
       name = "testbed-${app.name}-${combination}";
 
       # The script helper as a package of the driver's Python, so the
@@ -322,6 +326,7 @@ let
       engines ? allEngines,
       overrides ? { },
       extraNodes ? { },
+      testModule ? { },
       nixpkgsRev ? lib.trivial.revisionWithDefault "unknown",
     }:
     let
@@ -346,6 +351,7 @@ let
             engines
             overrides
             extraNodes
+            testModule
             nixpkgsRev
             combination
             ;

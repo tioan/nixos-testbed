@@ -146,7 +146,10 @@ Systems with several nodes of their own can use the parts without
 `mkTest`: every component is `nixosModules.<name>` (and all in
 `nixosModules.default`), the fixtures are `lib.fixtures`, the CA is
 `packages.<system>.testbed-ca`, and the helper directory is `lib.helper`.
-`mkTest` also takes `extraNodes`.
+`mkTest` also takes `extraNodes` (more machines) and `testModule` (a module of
+the test itself, merged into `runNixOSTest`, for example
+`{ node.specialArgs = { inherit inputs; }; }` when a node imports modules
+that need flake inputs).
 
 ```nix
 pkgs.testers.runNixOSTest {
